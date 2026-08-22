@@ -65,6 +65,9 @@ class AudioHandler extends \MediaHandler {
 		$magnitude = [1, 60, 3600, 86400];
 		$seconds = 0;
 		foreach ($parts as $index => $part) {
+			if (!is_numeric($part)) {
+				return false;
+			}
 			$seconds += $part * $magnitude[$index];
 		}
 		return $seconds;
