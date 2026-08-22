@@ -753,7 +753,9 @@ class EmbedVideoHooks {
 	 * @param string	Description
 	 */
 	private static function setDescriptionNoParse($description) {
-		self::$description = (!$description ? false : $description);
+		// No parser means the description was passed in raw (e.g. via the API),
+		// so it must be escaped before it is embedded into generated HTML.
+		self::$description = (!$description ? false : htmlspecialchars($description, ENT_QUOTES));
 	}
 
 	/**
